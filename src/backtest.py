@@ -84,7 +84,11 @@ def build_features(
 
 # ---- Label build (matching Kaggle winner's labeler_v5.py logic)
 def labels_for_expire_month(
-    con, transactions_csv: Path, expire_month: str, window_days: int = 30
+    con,
+    transactions_csv: Path,
+    expire_month: str,
+    window_days: int = 30,
+    extra_transactions: Path | None = None,
 ) -> pd.DataFrame:
     """
     Generate churn labels matching Bryan Gregory's labeler_v5.py logic.
@@ -116,8 +120,9 @@ def labels_for_expire_month(
         tx_dir / "transactions.csv",
         tx_dir.parent.parent / "transactions.csv",
     ]
-    v1_path = None
-    for candidate in v1_candidates:
+    # An explicit v1 path wins over the directory search below.
+    v1_path = Path(extra_transactions) if extra_transactions else None
+    for candidate in [] if v1_path else v1_candidates:
         if candidate.exists():
             v1_path = candidate
             break

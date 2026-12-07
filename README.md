@@ -55,7 +55,10 @@ history into `models/archive/` when the serving artifacts were rebuilt on 2026-0
 come from the **March 2017 window, which was also the window Optuna maximised AUC over during
 hyperparameter selection** (`src/hyperparameter_tuning.py`, `train_temporal.py`). They are therefore
 tuned-validation numbers, not held-out test numbers, and they **describe no served model**. **This
-repository contains no untouched test window.** Values are quoted exactly as stored in the archived
+repository contains no untouched test window yet**: `scripts/honest_holdout.py` tunes on
+January→February 2017 and scores March 2017 exactly once, but it needs the ~35 GB Kaggle data
+and has not been run (LIMITATIONS.md §1 explains why March, not April, and a suspected overlap in
+the archived run). Values are quoted exactly as stored in the archived
 artifacts (the often-cited roundings 0.9696 / 0.1127 / 0.0331 derive from these). The currently
 served model has its own separate metrics in `models/training_metrics.json`.
 
