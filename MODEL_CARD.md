@@ -21,7 +21,8 @@ and no calibrator artifact is checked in or loaded at request time.
 **Every figure in this section was measured on the March 2017 window, which was also the window
 Optuna maximised AUC over during hyperparameter selection** (`src/hyperparameter_tuning.py`,
 `train_temporal.py`). These are tuned-validation numbers. There is no untouched test window in this
-repository, so none of these should be read as a held-out estimate of future performance.
+repository yet (`scripts/honest_holdout.py` defines one, March 2017, but has not been run on the
+real data; see LIMITATIONS.md §1), so none of these should be read as a held-out estimate of future performance.
 
 | Metric | Value | Source | Notes |
 |--------|-------|--------|-------|

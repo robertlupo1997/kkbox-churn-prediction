@@ -108,3 +108,7 @@ features/features_processed.csv
 nul
 static-bundle/
 static-site/
+
+# Held-out run: window CSVs are large and rebuilt from Kaggle data; only the JSON records are committed
+eval/holdout/window_*.csv
+eval/holdout/_population_*.csv
